@@ -4,11 +4,10 @@ import pandas as pd
 
 st.set_page_config(
     page_title="PharmaStock",
-    page_icon="💊",
     layout="wide"
 )
 
-st.title("💊 PharmaStock")
+st.title("PharmaStock")
 st.caption("Pharmacy Inventory Management System")
 
 # Store medicines during the current session
@@ -65,7 +64,7 @@ with st.form("medicine_form"):
 st.divider()
 
 # Inventory table
-st.subheader("📦 Medicine Inventory")
+st.subheader("Medicine Inventory")
 
 if st.session_state.medicines:
     df = pd.DataFrame(st.session_state.medicines)
@@ -81,7 +80,7 @@ else:
     st.info("No medicines added yet. Start by adding one above.")
 
 # Low stock alerts
-st.subheader("⚠️ Stock Alerts")
+st.subheader("Stock Alerts")
 
 for medicine in st.session_state.medicines:
     if medicine["Quantity"] < 20:
